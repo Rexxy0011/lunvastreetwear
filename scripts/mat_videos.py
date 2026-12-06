@@ -109,14 +109,16 @@ def mat_frame(arr_u8: np.ndarray, lower_lum: float, protect_socks: bool) -> np.n
 
     # Floor & outer margins have subtle soft light-grey gradient
     lower_zone = y_norm > 0.72
+    under_feet = y_norm > 0.905
     outer_zone = (x_norm < 0.14) | (x_norm > 0.86)
 
-    # White socks sit at lum ~215-232; pure white studio floor sits at lum ~234-255
+    # White socks sit at lum ~215-232 (y in 0.78..0.88); studio floor shadow below soles (y > 0.905) is neutral grey ~214-232
     floor_thresh = 231.0 if protect_socks else lower_lum
     lum_thresh = np.full((h, w), 233.0, dtype=np.float32)
     lum_thresh = np.where(outer_zone, 214.0, lum_thresh)
     lum_thresh = np.where(lower_zone, floor_thresh, lum_thresh)
-    chroma_thresh = np.where(lower_zone | outer_zone, 14.0, 10.0)
+    lum_thresh = np.where(under_feet, 212.0, lum_thresh)
+    chroma_thresh = np.where(lower_zone | outer_zone | under_feet, 14.0, 10.0)
 
     is_bg_cand = (lum >= lum_thresh) & (chroma <= chroma_thresh)
 
