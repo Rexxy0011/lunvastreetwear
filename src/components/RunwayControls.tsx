@@ -37,7 +37,7 @@ export function RunwayControls({
           key={`progress-${currentIndex}`}
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
-          transition={{ duration: 6.2, ease: 'linear' }}
+          transition={{ duration: 6.5, ease: 'linear' }}
           style={{ transformOrigin: 'left center' }}
           className="absolute top-0 left-0 right-0 h-[1.5px] bg-[#A64B2A]"
         />

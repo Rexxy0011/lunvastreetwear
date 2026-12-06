@@ -97,14 +97,14 @@ export default function App() {
   const isRunwayAdvancing =
     autoPlay && activeView === 'runway' && !isAutoPaused && filteredLooks.length > 1;
 
-  // Auto-runway continuous showcase timer
+  // Fallback timer only for looks without live video; video looks advance cleanly on video `onEnded`!
   useEffect(() => {
-    if (!isRunwayAdvancing) return;
+    if (!isRunwayAdvancing || activeLook?.heroVideo) return;
     const id = window.setInterval(() => {
       handleNext();
-    }, 6200);
+    }, 5200);
     return () => window.clearInterval(id);
-  }, [isRunwayAdvancing, handleNext]);
+  }, [isRunwayAdvancing, activeLook, handleNext]);
 
   // Global keyboard shortcuts
   useEffect(() => {
@@ -255,9 +255,11 @@ export default function App() {
               direction={direction}
               showHotspots={showHotspots}
               drawerOpen={lookDrawerOpen}
+              isAutoAdvancing={isRunwayAdvancing}
               highlightedPieceId={highlightedPieceId}
               onHighlightPiece={setHighlightedPieceId}
               onHeroHoverChange={setHeroHovered}
+              onHeroVideoEnded={handleNext}
               onSelectIndex={handleSelectIndex}
               onNext={handleNext}
               onPrev={handlePrev}
