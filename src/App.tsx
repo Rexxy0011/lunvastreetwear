@@ -102,7 +102,7 @@ export default function App() {
     if (!isRunwayAdvancing) return;
     const id = window.setInterval(() => {
       handleNext();
-    }, 4500);
+    }, 6200);
     return () => window.clearInterval(id);
   }, [isRunwayAdvancing, handleNext]);
 

@@ -11,6 +11,8 @@ export const RUNWAY_LOOKS: RunwayLook[] = [
     categories: ['ALL', 'Y2K', 'DENIM', 'ARCHIVE'],
     heroImage: '/looks/lunva-01-hero.png',
     walkImage: '/looks/lunva-01-hero.png',
+    heroVideo: '/videos/lunva-01.webm',
+    heroVideoPoster: '/videos/lunva-01-poster.png',
     accentColor: '#2B2C2E',
     editorialNote:
       'Kanye-era boxy proportion in 420 GSM washed heather jersey stamped with chrome-black LUNVA cyber-sigil graphics over thumbhole compression and center-seam barrel denim.',
@@ -67,6 +69,8 @@ export const RUNWAY_LOOKS: RunwayLook[] = [
     categories: ['ALL', 'Y2K', 'DENIM', 'TRACK'],
     heroImage: '/looks/lunva-02-hero.png',
     walkImage: '/looks/lunva-02-hero.png',
+    heroVideo: '/videos/lunva-02.webm',
+    heroVideoPoster: '/videos/lunva-02-poster.png',
     accentColor: '#7B1E26',
     editorialNote:
       'Retro athletic Y2K jersey proportions in deep navy and crimson featuring vintage cream Lunva script, paired with angled seam-washed micro denim and lace-trimmed hardware.',
@@ -123,6 +127,8 @@ export const RUNWAY_LOOKS: RunwayLook[] = [
     categories: ['ALL', 'Y2K', 'HOODIES', 'ARCHIVE'],
     heroImage: '/looks/lunva-03-hero.png',
     walkImage: '/looks/lunva-03-hero.png',
+    heroVideo: '/videos/lunva-03.webm',
+    heroVideoPoster: '/videos/lunva-03-poster.png',
     accentColor: '#3A3A3C',
     editorialNote:
       'Hand-laddered heavyweight charcoal fisherman-rib hoodie knitted with tonal LUNVA jacquard across the chest, worn over stacked washed-black denim and matte suede boots.',
@@ -179,6 +185,8 @@ export const RUNWAY_LOOKS: RunwayLook[] = [
     categories: ['ALL', 'Y2K', 'DENIM', 'TRACK'],
     heroImage: '/looks/lunva-04-hero.png',
     walkImage: '/looks/lunva-04-hero.png',
+    heroVideo: '/videos/lunva-04.webm',
+    heroVideoPoster: '/videos/lunva-04-poster.png',
     accentColor: '#0E8A4E',
     editorialNote:
       'Sun-drenched Y2K baby-tee fit in emerald jersey with cream-gold ringer trim, arched LUNVA shield crest, rectangular cream acetate frames, and raw-hem charcoal shorts.',
@@ -291,6 +299,8 @@ export const RUNWAY_LOOKS: RunwayLook[] = [
     categories: ['ALL', 'Y2K', 'TRACK', 'ARCHIVE'],
     heroImage: '/looks/lunva-06-hero.png',
     walkImage: '/looks/lunva-06-hero.png',
+    heroVideo: '/videos/lunva-06.webm',
+    heroVideoPoster: '/videos/lunva-06-poster.png',
     accentColor: '#0D7A43',
     editorialNote:
       'Oversized emerald-and-gold football jersey with bold vertical LUNVA lettering tucked into a sculptural sage pleated bubble skirt with amber chain belt and high-top straps.',
@@ -347,6 +357,8 @@ export const RUNWAY_LOOKS: RunwayLook[] = [
     categories: ['ALL', 'Y2K', 'DENIM'],
     heroImage: '/looks/lunva-07-hero.png',
     walkImage: '/looks/lunva-07-hero.png',
+    heroVideo: '/videos/lunva-07.webm',
+    heroVideoPoster: '/videos/lunva-07-poster.png',
     accentColor: '#5B1A44',
     editorialNote:
       'Early-2000s collegiate plum-and-mustard baby tee stamped 74 LUNVA, paired with an embroidered tan dad cap, bayonetta frames, turquoise waist chain, and denim baguette.',
@@ -403,6 +415,8 @@ export const RUNWAY_LOOKS: RunwayLook[] = [
     categories: ['ALL', 'Y2K', 'HOODIES', 'OUTERWEAR', 'DENIM'],
     heroImage: '/looks/lunva-08-hero.png',
     walkImage: '/looks/lunva-08-hero.png',
+    heroVideo: '/videos/lunva-08.webm',
+    heroVideoPoster: '/videos/lunva-08-poster.png',
     accentColor: '#4A362B',
     editorialNote:
       'Enzyme sun-bleached espresso-and-charcoal heavyweight zip hoodie layered open over an arched LUNVA bone tee, strapped cargo denim, wallet chain, and chrome runners.',
@@ -459,6 +473,8 @@ export const RUNWAY_LOOKS: RunwayLook[] = [
     categories: ['ALL', 'Y2K', 'HOODIES', 'DENIM', 'ARCHIVE'],
     heroImage: '/looks/lunva-09-hero.png',
     walkImage: '/looks/lunva-09-hero.png',
+    heroVideo: '/videos/lunva-09.webm',
+    heroVideoPoster: '/videos/lunva-09-poster.png',
     accentColor: '#2B3A4B',
     editorialNote:
       'Sun-washed slate-black torn pullover hoodie stamped with cracked chrome-silver LUNVA star-tribal artwork, pooling double-knee skater denim, and lug-sole combat boots.',

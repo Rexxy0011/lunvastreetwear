@@ -79,6 +79,7 @@ export function RunwayStage({
   const farParallaxX = useTransform(smoothX, [-1, 1], [3, -3]);
 
   const activeLook = looks[activeIndex] ?? looks[0];
+  const nextLook = looks.length > 1 ? looks[(activeIndex + 1) % looks.length] : null;
 
   useEffect(() => {
     if (!activeLook) return;
@@ -166,6 +167,19 @@ export function RunwayStage({
       }}
       className="relative flex-1 w-full overflow-hidden runway-studio-bg select-none"
     >
+      {/* Silent Next-Look Video Preloader for zero-lag runway handoff */}
+      {nextLook?.heroVideo && (
+        <video
+          key={`preload-${nextLook.heroVideo}`}
+          src={nextLook.heroVideo}
+          preload="auto"
+          muted
+          playsInline
+          aria-hidden
+          className="hidden"
+        />
+      )}
+
       {/* Subtle Plaster Architectural Floor Horizon */}
       <motion.div
         aria-hidden
@@ -379,47 +393,62 @@ export function RunwayStage({
                   <motion.div
                     animate={
                       isHero
-                        ? {
-                            scale: [1, 1.009, 1],
-                            y: [0, -3.5, 0],
-                          }
+                        ? look.heroVideo
+                          ? { scale: 1, y: 0 }
+                          : {
+                              scale: [1, 1.009, 1],
+                              y: [0, -3.5, 0],
+                            }
                         : {
                             y: [0, -2.5, 0],
                           }
                     }
                     transition={{
                       duration: isHero ? 5.2 : 3.8 + slotIdx * 0.45,
-                      repeat: Infinity,
+                      repeat: isHero && look.heroVideo ? 0 : Infinity,
                       ease: 'easeInOut',
                     }}
                     style={{ transformOrigin: 'bottom center' }}
                     className="relative h-full inline-flex items-end justify-center"
                   >
                     {isHero ? (
-                      <>
-                        <img
-                          src={look.walkImage}
-                          alt=""
-                          aria-hidden
-                          draggable={false}
-                          className={`pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-full w-auto max-w-none object-contain transition-opacity duration-400 ${
-                            showHeroPose ? 'opacity-0' : 'opacity-100'
-                          }`}
-                        />
-
-                        <motion.img
-                          src={look.heroImage}
-                          alt={look.title}
-                          draggable={false}
-                          initial={{ opacity: 0, scale: 0.985 }}
-                          animate={{
-                            opacity: showHeroPose ? 1 : 0,
-                            scale: showHeroPose ? 1 : 0.985,
-                          }}
-                          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                      look.heroVideo ? (
+                        <video
+                          key={look.heroVideo}
+                          src={look.heroVideo}
+                          poster={look.heroVideoPoster ?? look.heroImage}
+                          autoPlay
+                          muted
+                          playsInline
+                          loop
                           className="relative h-full w-auto max-w-none object-contain drop-shadow-[0_14px_26px_rgba(23,21,19,0.08)]"
                         />
-                      </>
+                      ) : (
+                        <>
+                          <img
+                            src={look.walkImage}
+                            alt=""
+                            aria-hidden
+                            draggable={false}
+                            className={`pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-full w-auto max-w-none object-contain transition-opacity duration-400 ${
+                              showHeroPose ? 'opacity-0' : 'opacity-100'
+                            }`}
+                          />
+
+                          <motion.img
+                            src={look.heroImage}
+                            alt={look.title}
+                            draggable={false}
+                            initial={{ opacity: 0, scale: 0.985 }}
+                            animate={{
+                              opacity: showHeroPose ? 1 : 0,
+                              scale: showHeroPose ? 1 : 0.985,
+                            }}
+                            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                            className="relative h-full w-auto max-w-none object-contain drop-shadow-[0_14px_26px_rgba(23,21,19,0.08)]"
+                          />
+                        </>
+                      )
                     ) : (
                       <img
                         src={look.walkImage}

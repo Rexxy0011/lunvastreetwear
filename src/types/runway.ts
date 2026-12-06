@@ -45,6 +45,8 @@ export interface RunwayLook {
   categories: CategoryFilter[];
   heroImage: string;
   walkImage: string;
+  heroVideo?: string;
+  heroVideoPoster?: string;
   accentColor: string;
   editorialNote: string;
   pieces: GarmentPiece[];
