@@ -1,5 +1,6 @@
 node_modules
 dist
+export-for-video
 .DS_Store
 *.log
 .env
