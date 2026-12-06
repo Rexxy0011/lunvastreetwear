@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-brand: 'Archivo Black', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-editorial: 'Cormorant Garamond', Georgia, serif;
+    --font-display: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --plaster: #efece6;
+    --plaster-deep: #e3ddd3;
+    --surface: #f7f5f0;
+    --ink: #171513;
+    --olive: #5c6247;
+    --rust: #a64b2a;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: var(--plaster);
+    color: var(--ink);
+  }
+}
+
+.font-brand {
+  font-family: var(--font-brand);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sun-bleached Yeezy Plaster studio cyclorama with soft architectural floor depth */
+.runway-studio-bg {
+  background:
+    radial-gradient(ellipse 68% 40% at 50% 86%, rgba(23, 21, 19, 0.055) 0%, rgba(239, 236, 230, 0) 70%),
+    radial-gradient(ellipse 55% 48% at 34% 42%, rgba(255, 253, 249, 0.55) 0%, rgba(239, 236, 230, 0) 70%),
+    linear-gradient(180deg, #f3f0ea 0%, #efece6 72%, #e3ddd3 100%);
+}
+
+/* Hide scrollbar for horizontal filter pill rail */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
